@@ -594,7 +594,302 @@ setInterval(function(){showRv((rvIdx+1)%rvData.length);},5000);
 
 function showFeed(e,id){document.querySelectorAll('.s-feed').forEach(function(f){f.classList.remove('on');});document.querySelectorAll('.s-tab').forEach(function(t){t.classList.remove('on');});document.getElementById('feed-'+id).classList.add('on');e.target.classList.add('on');}
 
-function setLang(el,lang){document.querySelectorAll('.lb').forEach(function(b){b.classList.remove('on');});el.classList.add('on');document.documentElement.lang=lang;}
+var TRANSLATIONS = {
+  en: {
+    nav_why: 'Why Us', nav_tours: 'Tours', nav_gallery: 'Gallery', nav_book: 'Book',
+    book_now: 'Book Now', book_wa: 'Book via WhatsApp',
+    hero_tag: 'Marsa Alam · Red Sea · Egypt',
+    hero_h1: 'THE RED SEA<span>UNTOUCHED.</span>',
+    hero_sub: 'Boutique snorkeling tours for those who refuse to share the ocean with 50 strangers. Max 8 guests. Wildlife guarantee. Always.',
+    explore: 'Explore Tours',
+    stat1: 'Max Guests Per Boat', stat2: 'Wildlife Guarantee', stat3: 'Languages Spoken', stat4: 'Hidden Fees. Ever.',
+    promise_eyebrow: 'Our Promise',
+    promise_title: 'NO TURTLE?<br>WE GO AGAIN.<br>FREE.',
+    promise_p: 'Every tour operator promises an \"unforgettable experience.\" We promise something specific: if wildlife doesn\'t show, you don\'t pay for the next trip.',
+    wildlife_title: 'The Wildlife Guarantee',
+    wildlife_p: 'Sea turtles · Dugongs · Nurse sharks · Eagle rays · Octopus. No wildlife = free return trip. Zero small print.',
+    ask: 'Ask About This',
+    diff_eyebrow: 'The MantaAlam Difference',
+    diff_title: 'BUILT FOR PEOPLE WHO<br><span class="accent">ACTUALLY WANT</span> TO SEE THINGS',
+    wc1_h: 'Max 8 Guests', wc1_p: 'Never more. We refuse bookings over 8 people. Your experience is not a statistic.',
+    wc2_h: 'Wildlife Guarantee', wc2_p: 'No wildlife? We come back for free. No other operator offers this.',
+    wc3_h: '5 Languages', wc3_p: 'English · German · Italian · Polish · Czech. Your guide speaks your language.',
+    wc4_h: 'Zero Hidden Fees', wc4_p: 'What we quote is what you pay. Equipment, guide, guarantee — all included.',
+    wc5_h: 'Direct Transfer', wc5_p: 'No hotel hopping. We pick you up and return you directly. Your time is yours.',
+    wc6_h: 'Small Group Feel', wc6_p: 'Max 8 means you can ask questions, stop to watch wildlife, and actually enjoy it.',
+    tours_eyebrow: 'Our Tours',
+    tours_title: 'CHOOSE YOUR<br><span class="accent">ADVENTURE</span>',
+    view_details: 'View Details →',
+    how_eyebrow: 'New to MantaAlam?',
+    how_title: 'HOW IT <span class="accent">WORKS</span>',
+    how_sub: 'The only thing you\'ll regret is not booking sooner.',
+    step1_h: '1. Pick a Date', step1_p: 'Tell us when you\'re in Marsa Alam. We check availability instantly on WhatsApp.',
+    step2_h: '2. Pick a Tour', step2_p: 'Snorkeling, Luxor, Cairo, El Quseir or Hurghada. We handle everything.',
+    step3_h: '3. Show Up & Enjoy', step3_p: 'Max 8 guests. Wildlife guarantee. No surprises, no crowds.',
+    quote_text: 'A LIFE-CHANGING EXPERIENCE AT SEA.',
+    reviews_eyebrow: 'Our Guests',
+    reviews_title: 'JOIN THE TRAVELERS<br>WHO LIVED THE MAGIC',
+    lang_eyebrow: 'WE SPEAK YOUR LANGUAGE',
+    lang_title: 'YOUR GUIDE SPEAKS<br><span class="accent">FLUENT YOU</span>',
+    cta_eyebrow: 'Ready?',
+    cta_title: 'YOUR OCEAN IS<br><span class="accent">WAITING</span>',
+    cta_sub: 'Message us on WhatsApp and we\'ll confirm your spot within minutes.',
+    footer_tagline: 'MantaAlam. Where the sea whispers.',
+    incl_title: 'Included in Price'
+  },
+  de: {
+    nav_why: 'Warum Wir', nav_tours: 'Touren', nav_gallery: 'Galerie', nav_book: 'Buchen',
+    book_now: 'Jetzt Buchen', book_wa: 'Via WhatsApp Buchen',
+    hero_tag: 'Marsa Alam · Rotes Meer · Ägypten',
+    hero_h1: 'DAS ROTE MEER<span>UNBERÜHRT.</span>',
+    hero_sub: 'Exklusive Schnorcheltouren für alle, die das Meer nicht mit 50 Fremden teilen wollen. Max. 8 Gäste. Tiergarantie. Immer.',
+    explore: 'Touren Entdecken',
+    stat1: 'Max. Gäste pro Boot', stat2: 'Tiergarantie', stat3: 'Gesprochene Sprachen', stat4: 'Versteckte Kosten. Niemals.',
+    promise_eyebrow: 'Unser Versprechen',
+    promise_title: 'KEINE SCHILDKRÖTE?<br>WIR FAHREN NOCHMAL.<br>KOSTENLOS.',
+    promise_p: 'Jeder Veranstalter verspricht ein \"unvergessliches Erlebnis\". Wir versprechen etwas Konkretes: Wenn keine Tiere auftauchen, zahlen Sie für die nächste Tour nicht.',
+    wildlife_title: 'Die Tiergarantie',
+    wildlife_p: 'Meeresschildkröten · Dugongs · Ammenhaie · Adlerrochen · Oktopus. Keine Tiere = kostenlose Rückkehrtour.',
+    ask: 'Mehr Erfahren',
+    diff_eyebrow: 'Der MantaAlam-Unterschied',
+    diff_title: 'GEMACHT FÜR MENSCHEN,<br>DIE <span class="accent">WIRKLICH ETWAS</span> SEHEN WOLLEN',
+    wc1_h: 'Max. 8 Gäste', wc1_p: 'Niemals mehr. Wir lehnen Buchungen über 8 Personen ab. Ihr Erlebnis ist keine Statistik.',
+    wc2_h: 'Tiergarantie', wc2_p: 'Keine Tiere? Wir kommen gratis zurück. Kein anderer Anbieter bietet das.',
+    wc3_h: '5 Sprachen', wc3_p: 'Englisch · Deutsch · Italienisch · Polnisch · Tschechisch. Ihr Guide spricht Ihre Sprache.',
+    wc4_h: 'Keine Versteckten Kosten', wc4_p: 'Was wir anbieten, zahlen Sie auch. Ausrüstung, Guide, Garantie — alles inklusive.',
+    wc5_h: 'Direkttransfer', wc5_p: 'Kein Hotelstopp. Wir holen Sie direkt ab und bringen Sie zurück.',
+    wc6_h: 'Kleine Gruppe', wc6_p: 'Max. 8 bedeutet: Sie können Fragen stellen, anhalten und wirklich genießen.',
+    tours_eyebrow: 'Unsere Touren',
+    tours_title: 'WÄHLEN SIE IHR<br><span class="accent">ABENTEUER</span>',
+    view_details: 'Details Anzeigen →',
+    how_eyebrow: 'Neu bei MantaAlam?',
+    how_title: 'SO FUNKTIONIERT <span class="accent">ES</span>',
+    how_sub: 'Das Einzige, was Sie bereuen werden, ist, nicht früher zu buchen.',
+    step1_h: '1. Datum Wählen', step1_p: 'Sagen Sie uns, wann Sie in Marsa Alam sind. Wir prüfen sofort die Verfügbarkeit per WhatsApp.',
+    step2_h: '2. Tour Wählen', step2_p: 'Schnorcheln, Luxor, Kairo, El Quseir oder Hurghada. Wir kümmern uns um alles.',
+    step3_h: '3. Erscheinen & Genießen', step3_p: 'Max. 8 Gäste. Tiergarantie. Keine Überraschungen, keine Massen.',
+    quote_text: 'EIN LEBENSVERÄNDERNDES ERLEBNIS AUF SEE.',
+    reviews_eyebrow: 'Unsere Gäste',
+    reviews_title: 'SCHLIESSEN SIE SICH DEN REISENDEN AN,<br>DIE DIE MAGIE ERLEBT HABEN',
+    lang_eyebrow: 'WIR SPRECHEN IHRE SPRACHE',
+    lang_title: 'IHR GUIDE SPRICHT<br><span class="accent">FLIESSEND SIE</span>',
+    cta_eyebrow: 'Bereit?',
+    cta_title: 'IHR OZEAN<br><span class="accent">WARTET</span>',
+    cta_sub: 'Schreiben Sie uns auf WhatsApp und wir bestätigen Ihren Platz in Minuten.',
+    footer_tagline: 'MantaAlam. Wo das Meer flüstert.',
+    incl_title: 'Im Preis Enthalten'
+  },
+  it: {
+    nav_why: 'Perché Noi', nav_tours: 'Tour', nav_gallery: 'Galleria', nav_book: 'Prenota',
+    book_now: 'Prenota Ora', book_wa: 'Prenota via WhatsApp',
+    hero_tag: 'Marsa Alam · Mar Rosso · Egitto',
+    hero_h1: 'IL MAR ROSSO<span>INCONTAMINATO.</span>',
+    hero_sub: 'Tour di snorkeling esclusivi per chi si rifiuta di condividere l\'oceano con 50 sconosciuti. Max 8 ospiti. Garanzia fauna. Sempre.',
+    explore: 'Esplora i Tour',
+    stat1: 'Max Ospiti per Barca', stat2: 'Garanzia Fauna', stat3: 'Lingue Parlate', stat4: 'Costi Nascosti. Mai.',
+    promise_eyebrow: 'La Nostra Promessa',
+    promise_title: 'NESSUNA TARTARUGA?<br>CI TORNIAMO.<br>GRATIS.',
+    promise_p: 'Ogni operatore promette un\'\"esperienza indimenticabile\". Noi promettiamo qualcosa di specifico: se la fauna non si mostra, non paghi il prossimo viaggio.',
+    wildlife_title: 'La Garanzia Fauna',
+    wildlife_p: 'Tartarughe marine · Dugonghi · Squali nutrice · Razze aquila · Polpi. Nessuna fauna = viaggio di ritorno gratuito.',
+    ask: 'Chiedi Info',
+    diff_eyebrow: 'La Differenza MantaAlam',
+    diff_title: 'CREATO PER CHI VUOLE<br><span class="accent">DAVVERO VEDERE</span> LE COSE',
+    wc1_h: 'Max 8 Ospiti', wc1_p: 'Mai di più. Rifiutiamo prenotazioni oltre 8 persone. La tua esperienza non è una statistica.',
+    wc2_h: 'Garanzia Fauna', wc2_p: 'Nessuna fauna? Torniamo gratis. Nessun altro operatore offre questo.',
+    wc3_h: '5 Lingue', wc3_p: 'Inglese · Tedesco · Italiano · Polacco · Ceco. La tua guida parla la tua lingua.',
+    wc4_h: 'Zero Costi Nascosti', wc4_p: 'Quello che quotizziamo è quello che paghi. Attrezzatura, guida, garanzia — tutto incluso.',
+    wc5_h: 'Trasferimento Diretto', wc5_p: 'Nessun giro di hotel. Ti prendiamo e ti riportiamo direttamente.',
+    wc6_h: 'Piccolo Gruppo', wc6_p: 'Max 8 significa che puoi fare domande, fermarti a guardare e davvero goderti tutto.',
+    tours_eyebrow: 'I Nostri Tour',
+    tours_title: 'SCEGLI LA TUA<br><span class="accent">AVVENTURA</span>',
+    view_details: 'Vedi Dettagli →',
+    how_eyebrow: 'Nuovo con MantaAlam?',
+    how_title: 'COME <span class="accent">FUNZIONA</span>',
+    how_sub: 'L\'unica cosa di cui ti pentirai è non aver prenotato prima.',
+    step1_h: '1. Scegli una Data', step1_p: 'Dicci quando sei a Marsa Alam. Controlliamo la disponibilità subito su WhatsApp.',
+    step2_h: '2. Scegli un Tour', step2_p: 'Snorkeling, Luxor, Cairo, El Quseir o Hurghada. Pensiamo a tutto noi.',
+    step3_h: '3. Vieni & Goditi', step3_p: 'Max 8 ospiti. Garanzia fauna. Nessuna sorpresa, nessuna folla.',
+    quote_text: 'UN\'ESPERIENZA CHE CAMBIA LA VITA IN MARE.',
+    reviews_eyebrow: 'I Nostri Ospiti',
+    reviews_title: 'UNISCITI AI VIAGGIATORI<br>CHE HANNO VISSUTO LA MAGIA',
+    lang_eyebrow: 'PARLIAMO LA TUA LINGUA',
+    lang_title: 'LA TUA GUIDA PARLA<br><span class="accent">FLUENTE TE</span>',
+    cta_eyebrow: 'Pronto?',
+    cta_title: 'IL TUO OCEANO<br><span class="accent">TI ASPETTA</span>',
+    cta_sub: 'Scrivici su WhatsApp e confermeremo il tuo posto in pochi minuti.',
+    footer_tagline: 'MantaAlam. Dove il mare sussurra.',
+    incl_title: 'Incluso nel Prezzo'
+  },
+  pl: {
+    nav_why: 'Dlaczego My', nav_tours: 'Wycieczki', nav_gallery: 'Galeria', nav_book: 'Zarezerwuj',
+    book_now: 'Zarezerwuj Teraz', book_wa: 'Zarezerwuj przez WhatsApp',
+    hero_tag: 'Marsa Alam · Morze Czerwone · Egipt',
+    hero_h1: 'MORZE CZERWONE<span>NIETKNIÊTE.</span>',
+    hero_sub: 'Ekskluzywne wycieczki z rurką dla tych, którzy odmawiają dzielenia oceanu z 50 obcymi. Maks. 8 gości. Gwarancja dzikich zwierząt. Zawsze.',
+    explore: 'Odkryj Wycieczki',
+    stat1: 'Maks. Gości na Łódź', stat2: 'Gwarancja Dzikich Zwierząt', stat3: 'Używane Języki', stat4: 'Ukrytych Opłat. Nigdy.',
+    promise_eyebrow: 'Nasza Obietnica',
+    promise_title: 'BRAK ŻÓŁWIA?<br>WRACAMY.<br>ZA DARMO.',
+    promise_p: 'Każdy operator obiecuje \"niezapomniane doświadczenie\". My obiecujemy coś konkretnego: jeśli nie zobaczysz dzikich zwierząt, następna wycieczka jest gratis.',
+    wildlife_title: 'Gwarancja Dzikich Zwierząt',
+    wildlife_p: 'Żółwie morskie · Dugongi · Rekiny pielęgniarskie · Orłoszczupaki · Ośmiornice. Brak zwierząt = bezpłatny powrót.',
+    ask: 'Zapytaj o To',
+    diff_eyebrow: 'Różnica MantaAlam',
+    diff_title: 'STWORZONE DLA LUDZI,<br>KTÓRZY <span class="accent">NAPRAWDĘ CHCĄ</span> COŚ ZOBACZYĆ',
+    wc1_h: 'Maks. 8 Gości', wc1_p: 'Nigdy więcej. Odmawiamy rezerwacji powyżej 8 osób. Twoje doświadczenie to nie statystyka.',
+    wc2_h: 'Gwarancja Zwierząt', wc2_p: 'Brak zwierząt? Wracamy za darmo. Żaden inny operator tego nie oferuje.',
+    wc3_h: '5 Języków', wc3_p: 'Angielski · Niemiecki · Włoski · Polski · Czeski. Twój przewodnik mówi Twoim językiem.',
+    wc4_h: 'Zero Ukrytych Opłat', wc4_p: 'To, co wyceniamy, to to, co płacisz. Sprzęt, przewodnik, gwarancja — wszystko wliczone.',
+    wc5_h: 'Bezpośredni Transfer', wc5_p: 'Żadnego jeżdżenia po hotelach. Odbieramy i odwozimy bezpośrednio.',
+    wc6_h: 'Mała Grupa', wc6_p: 'Maks. 8 oznacza, że możesz zadawać pytania, zatrzymywać się i naprawdę cieszyć.',
+    tours_eyebrow: 'Nasze Wycieczki',
+    tours_title: 'WYBIERZ SWOJĄ<br><span class="accent">PRZYGODĘ</span>',
+    view_details: 'Zobacz Szczegóły →',
+    how_eyebrow: 'Nowy w MantaAlam?',
+    how_title: 'JAK TO <span class="accent">DZIAŁA</span>',
+    how_sub: 'Jedyne, czego będziesz żałować, to że nie zarezerwowałeś wcześniej.',
+    step1_h: '1. Wybierz Datę', step1_p: 'Powiedz nam, kiedy jesteś w Marsa Alam. Natychmiast sprawdzimy dostępność przez WhatsApp.',
+    step2_h: '2. Wybierz Wycieczkę', step2_p: 'Snorkeling, Luxor, Kair, El Quseir lub Hurghada. My zajmiemy się wszystkim.',
+    step3_h: '3. Przyjedź i Ciesz Się', step3_p: 'Maks. 8 gości. Gwarancja zwierząt. Żadnych niespodzianek, żadnych tłumów.',
+    quote_text: 'ŻYCIOWE DOŚWIADCZENIE NA MORZU.',
+    reviews_eyebrow: 'Nasi Goście',
+    reviews_title: 'DOŁĄCZ DO PODRÓŻNIKÓW,<br>KTÓRZY PRZEŻYLI MAGIĘ',
+    lang_eyebrow: 'MÓWIMY TWOIM JĘZYKIEM',
+    lang_title: 'TWÓJ PRZEWODNIK MÓWI<br><span class="accent">PO POLSKU</span>',
+    cta_eyebrow: 'Gotowy?',
+    cta_title: 'TWÓJ OCEAN<br><span class="accent">CZEKA</span>',
+    cta_sub: 'Napisz do nas na WhatsApp, a potwierdzimy Twoje miejsce w ciągu kilku minut.',
+    footer_tagline: 'MantaAlam. Gdzie morze szepce.',
+    incl_title: 'W Cenie Zawarte'
+  },
+  cz: {
+    nav_why: 'Proč My', nav_tours: 'Zájezdy', nav_gallery: 'Galerie', nav_book: 'Rezervovat',
+    book_now: 'Rezervovat Nyní', book_wa: 'Rezervovat přes WhatsApp',
+    hero_tag: 'Marsa Alam · Rudé moře · Egypt',
+    hero_h1: 'RUDÉ MOŘE<span>NEDOTČENÉ.</span>',
+    hero_sub: 'Exkluzivní šnorchlovací výlety pro ty, kteří odmítají sdílet oceán s 50 cizinci. Max 8 hostů. Záruka na zvěř. Vždy.',
+    explore: 'Prozkoumat Zájezdy',
+    stat1: 'Max Hostů na Loď', stat2: 'Záruka na Zvěř', stat3: 'Mluvené Jazyky', stat4: 'Skrytých Poplatků. Nikdy.',
+    promise_eyebrow: 'Náš Slib',
+    promise_title: 'ŽÁDNÁ ŽELVA?<br>JEDEME ZNOVU.<br>ZDARMA.',
+    promise_p: 'Každý operátor slibuje \"nezapomenutelný zážitek\". My slibujeme něco konkrétního: pokud se zvěř neobjeví, příští výlet neplatíte.',
+    wildlife_title: 'Záruka na Zvěř',
+    wildlife_p: 'Mořské želvy · Dugongové · Žraloci chůvičky · Orloskoky · Chobotnice. Žádná zvěř = bezplatný návratový výlet.',
+    ask: 'Zeptat Se',
+    diff_eyebrow: 'Rozdíl MantaAlam',
+    diff_title: 'VYTVOŘENO PRO LIDI,<br>KTEŘÍ <span class="accent">OPRAVDU CHTĚJÍ</span> VIDĚT',
+    wc1_h: 'Max 8 Hostů', wc1_p: 'Nikdy více. Odmítáme rezervace nad 8 osob. Váš zážitek není statistika.',
+    wc2_h: 'Záruka na Zvěř', wc2_p: 'Žádná zvěř? Vracíme se zdarma. Žádný jiný operátor to nenabízí.',
+    wc3_h: '5 Jazyků', wc3_p: 'Angličtina · Němčina · Italština · Polština · Čeština. Váš průvodce mluví vaším jazykem.',
+    wc4_h: 'Nula Skrytých Poplatků', wc4_p: 'Co nabídneme, to zaplatíte. Vybavení, průvodce, záruka — vše zahrnuto.',
+    wc5_h: 'Přímý Transfer', wc5_p: 'Žádné objíždění hotelů. Vyzvedneme vás a přivezeme přímo zpět.',
+    wc6_h: 'Malá Skupina', wc6_p: 'Max 8 znamená, že můžete klást otázky, zastavit se a opravdu si to užít.',
+    tours_eyebrow: 'Naše Zájezdy',
+    tours_title: 'VYBERTE SI SVÉ<br><span class="accent">DOBRODRUŽSTVÍ</span>',
+    view_details: 'Zobrazit Podrobnosti →',
+    how_eyebrow: 'Nový v MantaAlam?',
+    how_title: 'JAK TO <span class="accent">FUNGUJE</span>',
+    how_sub: 'Jediné, čeho budete litovat, je že jste nezarezervovali dříve.',
+    step1_h: '1. Vyberte Datum', step1_p: 'Řekněte nám, kdy jste v Marsa Alam. Okamžitě zkontrolujeme dostupnost přes WhatsApp.',
+    step2_h: '2. Vyberte Zájezd', step2_p: 'Šnorchlování, Luxor, Káhira, El Quseir nebo Hurghada. O vše se postaráme.',
+    step3_h: '3. Přijeďte a Užijte Si', step3_p: 'Max 8 hostů. Záruka na zvěř. Žádná překvapení, žádné davy.',
+    quote_text: 'ŽIVOTODÁRNÝ ZÁŽITEK NA MOŘI.',
+    reviews_eyebrow: 'Naši Hosté',
+    reviews_title: 'PŘIPOJTE SE K CESTOVATELŮM,<br>KTEŘÍ ZAŽILI KOUZLO',
+    lang_eyebrow: 'MLUVÍME VAŠÍM JAZYKEM',
+    lang_title: 'VÁŠ PRŮVODCE MLUVÍ<br><span class="accent">PLYNNĚ ČESKY</span>',
+    cta_eyebrow: 'Připraveni?',
+    cta_title: 'VÁŠ OCEÁN<br><span class="accent">ČEKÁ</span>',
+    cta_sub: 'Napište nám na WhatsApp a potvrdíme vaše místo během několika minut.',
+    footer_tagline: 'MantaAlam. Kde moře šepce.',
+    incl_title: 'Zahrnuto v Ceně'
+  }
+};
+
+function setLang(el, lang) {
+  document.querySelectorAll('.lb').forEach(function(b){b.classList.remove('on');});
+  el.classList.add('on');
+  document.documentElement.lang = lang;
+  var t = TRANSLATIONS[lang] || TRANSLATIONS['en'];
+
+  // Nav
+  var navLinks = document.querySelectorAll('.nav-links a');
+  if(navLinks[0]) navLinks[0].innerHTML = t.nav_why;
+  if(navLinks[1]) navLinks[1].innerHTML = t.nav_tours;
+  if(navLinks[2]) navLinks[2].innerHTML = t.nav_gallery;
+  if(navLinks[3]) navLinks[3].innerHTML = t.nav_book;
+
+  // Book now buttons
+  document.querySelectorAll('.btn-wa').forEach(function(b){
+    b.innerHTML = '<svg width="13" height="13" viewBox="0 0 24 24" fill="currentColor"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413z"/></svg> ' + t.book_now;
+  });
+
+  // Hero
+  var heroTag = document.querySelector('.hero-tag'); if(heroTag) heroTag.innerHTML = t.hero_tag;
+  var heroH1 = document.querySelector('#hero h1'); if(heroH1) heroH1.innerHTML = t.hero_h1;
+  var heroSub = document.querySelector('.hero-sub'); if(heroSub) heroSub.innerHTML = t.hero_sub;
+  var exploreBtn = document.querySelector('.btn-ghost-w'); if(exploreBtn) exploreBtn.innerHTML = t.explore;
+
+  // Stats
+  var statLabels = document.querySelectorAll('.stat-l');
+  if(statLabels[0]) statLabels[0].innerHTML = t.stat1;
+  if(statLabels[1]) statLabels[1].innerHTML = t.stat2;
+  if(statLabels[2]) statLabels[2].innerHTML = t.stat3;
+  if(statLabels[3]) statLabels[3].innerHTML = t.stat4;
+
+  // Promise section
+  var promiseEyebrow = document.querySelector('#guarantee .eyebrow'); if(promiseEyebrow) promiseEyebrow.innerHTML = t.promise_eyebrow;
+  var promiseTitle = document.querySelector('#guarantee .sec-title'); if(promiseTitle) promiseTitle.innerHTML = t.promise_title;
+  var promiseP = document.querySelector('#guarantee .g-txt > p'); if(promiseP) promiseP.innerHTML = t.promise_p;
+  var wildlifeH4 = document.querySelector('.g-box h4'); if(wildlifeH4) wildlifeH4.innerHTML = t.wildlife_title;
+  var wildlifeP = document.querySelector('.g-box p'); if(wildlifeP) wildlifeP.innerHTML = t.wildlife_p;
+  var askBtn = document.querySelector('#guarantee .btn-navy'); if(askBtn) askBtn.innerHTML = '<svg width="13" height="13" viewBox="0 0 24 24" fill="currentColor"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413z"/></svg> ' + t.ask;
+
+  // Why section
+  var whyEyebrow = document.querySelector('#why .eyebrow'); if(whyEyebrow) whyEyebrow.innerHTML = t.diff_eyebrow;
+  var whyTitle = document.querySelector('#why .sec-title'); if(whyTitle) whyTitle.innerHTML = t.diff_title;
+  var wcCards = document.querySelectorAll('.wc');
+  var wcData = [
+    [t.wc1_h, t.wc1_p],[t.wc2_h, t.wc2_p],[t.wc3_h, t.wc3_p],
+    [t.wc4_h, t.wc4_p],[t.wc5_h, t.wc5_p],[t.wc6_h, t.wc6_p]
+  ];
+  wcCards.forEach(function(c,i){
+    if(wcData[i]){var h=c.querySelector('h3');var p=c.querySelector('p');if(h)h.innerHTML=wcData[i][0];if(p)p.innerHTML=wcData[i][1];}
+  });
+
+  // Tours section
+  var toursEyebrow = document.querySelector('#tours .eyebrow'); if(toursEyebrow) toursEyebrow.innerHTML = t.tours_eyebrow;
+  var toursTitle = document.querySelector('#tours .sec-title'); if(toursTitle) toursTitle.innerHTML = t.tours_title;
+  document.querySelectorAll('.tc-btn').forEach(function(b){b.innerHTML = t.view_details;});
+
+  // How it works
+  var howEyebrow = document.querySelector('.how-box .eyebrow'); if(howEyebrow) howEyebrow.innerHTML = t.how_eyebrow;
+  var howTitle = document.querySelector('.how-box .sec-title'); if(howTitle) howTitle.innerHTML = t.how_title;
+  var howSub = document.querySelector('.how-box > p'); if(howSub) howSub.innerHTML = t.how_sub;
+  var howSteps = document.querySelectorAll('.how-step');
+  var stepsData = [[t.step1_h,t.step1_p],[t.step2_h,t.step2_p],[t.step3_h,t.step3_p]];
+  howSteps.forEach(function(s,i){if(stepsData[i]){var h=s.querySelector('h3');var p=s.querySelector('p');if(h)h.innerHTML=stepsData[i][0];if(p)p.innerHTML=stepsData[i][1];}});
+
+  // Quote
+  var qText = document.querySelector('.q-text'); if(qText) qText.innerHTML = t.quote_text;
+
+  // Reviews
+  var rvEyebrow = document.querySelector('#reviews .eyebrow'); if(rvEyebrow) rvEyebrow.innerHTML = t.reviews_eyebrow;
+  var rvTitle = document.querySelector('#reviews .sec-title'); if(rvTitle) rvTitle.innerHTML = t.reviews_title;
+
+  // Lang section
+  var langEyebrow = document.querySelector('#lang .eyebrow'); if(langEyebrow) langEyebrow.innerHTML = t.lang_eyebrow;
+  var langTitle = document.querySelector('#lang .sec-title'); if(langTitle) langTitle.innerHTML = t.lang_title;
+
+  // CTA
+  var ctaEyebrow = document.querySelector('#cta .eyebrow'); if(ctaEyebrow) ctaEyebrow.innerHTML = t.cta_eyebrow;
+  var ctaTitle = document.querySelector('#cta .sec-title'); if(ctaTitle) ctaTitle.innerHTML = t.cta_title;
+  var ctaSub = document.querySelector('#cta p'); if(ctaSub) ctaSub.innerHTML = t.cta_sub;
+
+  // Footer tagline
+  var ftag = document.querySelector('.f-tagline'); if(ftag) ftag.innerHTML = t.footer_tagline;
+}
 </script>
 </body>
 </html>
